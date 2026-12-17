@@ -1,0 +1,69 @@
+#API call for user registeration
+###
+POST http://127.0.0.1:8000/register
+Content-Type: application/json
+
+{
+    "username":"Anu",
+    "password":"anu@123"
+}
+
+#API call for login user (Token Authentication)
+###
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+    "username":"Anu",
+    "password":"anu@123"
+}
+
+###
+@token=e2143891e5a4a285dff8cfe1b47285d806738c5b
+
+#API call for create leaverequest
+###
+POST http://127.0.0.1:8000/create
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "employee_name":"Amal",
+    "leave_type":"Annual",
+    "reason":"Taking annual leave",
+    "end_date":"2026-12-25",
+    "status":"Approved"
+
+}
+
+#API call for list
+###
+GET  http://127.0.0.1:8000/create
+Authorization: Token {{token}}
+
+#API call for retrieve
+###
+GET  http://127.0.0.1:8000/perform/1
+Authorization: Token {{token}}
+
+#API call for update
+###
+PATCH  http://127.0.0.1:8000/perform/1
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+  "id": 1,
+  "employee_name": "Raju",
+  "leave_type": "Casual",
+  "reason": "Taking casual leave for function",
+  "start_date": "2026-12-17",
+  "end_date": "2026-12-24",
+  "status": "Approved",
+  "emp_id": 1
+}
+
+#API call for delete
+###
+DELETE http://127.0.0.1:8000/perform/3
+Authorization: Token {{token}}
